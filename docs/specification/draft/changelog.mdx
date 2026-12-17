@@ -7,6 +7,7 @@ Changes since the most recent release will accumulate here.
 ## Minor changes
 
 1. Update the referenced version of [OAuth Client ID Metadata Document](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document-03) from `draft-ietf-oauth-client-id-metadata-document-00` to `draft-ietf-oauth-client-id-metadata-document-03`. MCP implementations that support Client ID Metadata Documents **MUST** follow this version.
+2. Add `application_type` guidance for [Client ID Metadata Documents](/specification/draft/basic/authorization/client-registration#client-id-metadata-documents): clients **SHOULD** include `"application_type": "native"` when listing loopback or other native-style `redirect_uris`, and authorization servers enforcing OIDC constraints **MAY** treat metadata documents with only loopback `redirect_uris` as `"native"` when `application_type` is omitted ([#3590](https://github.com/modelcontextprotocol/modelcontextprotocol/issues/3590)).
 
 ## Other schema changes
 

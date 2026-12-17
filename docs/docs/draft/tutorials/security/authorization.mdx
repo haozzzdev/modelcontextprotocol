@@ -222,6 +222,7 @@ With a [Client ID Metadata Document](https://datatracker.ietf.org/doc/html/draft
 {
   "client_id": "https://app.example.com/oauth/client-metadata.json",
   "client_name": "Example MCP Client",
+  "application_type": "native",
   "redirect_uris": ["http://127.0.0.1:8090/callback"],
   "grant_types": ["authorization_code", "refresh_token"],
   "response_types": ["code"],
@@ -229,7 +230,7 @@ With a [Client ID Metadata Document](https://datatracker.ietf.org/doc/html/draft
 }
 ```
 
-The URL must use `https` and contain a path, such as `/oauth/client-metadata.json`. The document must contain at least `client_id`, `client_name`, and `redirect_uris`, and its `client_id` must match the URL exactly.
+The URL must use `https` and contain a path, such as `/oauth/client-metadata.json`. The document must contain at least `client_id`, `client_name`, and `redirect_uris`, and its `client_id` must match the URL exactly. Clients using loopback or other native-style redirect URIs should also set `"application_type": "native"` so OpenID Connect authorization servers do not default the client to `"web"` and reject loopback callbacks.
 
 Authorization servers advertise support with `"client_id_metadata_document_supported": true`. A client can use the same client ID with every authorization server that supports CIMD. It doesn't need to register again if your MCP server changes authorization servers.
 

@@ -38,6 +38,7 @@ Key requirements include:
 - Clients **MUST** host their metadata document at an HTTPS URL following RFC requirements
 - The `client_id` URL **MUST** use the "https" scheme and contain a path component, e.g. `https://example.com/client.json`
 - The metadata document **MUST** include at least the following properties: `client_id`, `client_name`, `redirect_uris`
+- Clients **SHOULD** include `"application_type": "native"` in the metadata document when listing loopback or other native-style `redirect_uris` (or `"web"` for remote web applications), as [OpenID Connect](https://openid.net/specs/openid-connect-registration-1_0.html#ClientMetadata) authorization servers default an omitted `application_type` to `"web"` and may reject loopback callbacks or ephemeral ports (which [RFC 8252 Section 7.3](https://datatracker.ietf.org/doc/html/rfc8252#section-7.3) permits for native clients); non-OIDC servers safely ignore this parameter
 - Clients **MUST** ensure the `client_id` value in the metadata matches the document URL exactly
 - Clients **MAY** use `private_key_jwt` for client authentication (e.g., for requests to the token endpoint) with appropriate JWKS configuration as described in [Section 5 of Client ID Metadata Document](https://www.ietf.org/archive/id/draft-ietf-oauth-client-id-metadata-document-03.html#section-5)
 
@@ -47,6 +48,7 @@ Key requirements include:
 - **MUST** validate that the fetched document's `client_id` matches the URL exactly
 - **SHOULD** cache metadata respecting HTTP cache headers
 - **MUST** validate redirect URIs presented in an authorization request against those in the metadata document
+- **MAY**, when enforcing OpenID Connect `application_type` constraints, treat a metadata document that omits `application_type` and lists only loopback `redirect_uris` as `"native"` for backwards compatibility
 - **MUST** validate the document structure is valid JSON and contains required fields
 - **SHOULD** follow the security considerations in [Section 10 of Client ID Metadata Document](https://www.ietf.org/archive/id/draft-ietf-oauth-client-id-metadata-document-03.html#section-10) and in [Client ID Metadata Document Security](/specification/draft/basic/authorization/security-considerations#client-id-metadata-document-security)
 
@@ -58,6 +60,7 @@ Key requirements include:
   "client_name": "Example MCP Client",
   "client_uri": "https://app.example.com",
   "logo_uri": "https://app.example.com/logo.png",
+  "application_type": "native",
   "redirect_uris": [
     "http://127.0.0.1:3000/callback",
     "http://[::1]:3000/callback"
